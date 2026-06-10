@@ -1,0 +1,23 @@
+{
+  "name": "ai-transition-explorer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "An interactive thought experiment exploring how different countries navigate AI-driven transformation",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "content": "cd content && python build_all.py && cp journey-data.js ../src/journey-data.js",
+    "content:xlsx": "cd content && python xlsx_to_json.py ai-transition-content.xlsx journey-data.json && python -c \"import json; d=json.load(open('journey-data.json')); open('../src/journey-data.js','w').write('const DATA = '+json.dumps(d,ensure_ascii=False)+';\\n\\nexport default DATA;\\n')\""
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}
